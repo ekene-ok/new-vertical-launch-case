@@ -27,23 +27,28 @@ def test_pilot_data_is_reproducible():
 def test_public_data_totals():
     run("run_analysis.py")
     s = summary()
-    assert s["hpd_problems"] == 856_280
-    assert round(s["us_mover_pct"], 1) == 21.6
-    assert round(s["nyc_mover_pct"], 1) == 12.2
-    assert round(s["sa_mover_pct"], 1) == 33.0
-    assert s["top50_units"] == 4_955_453
-    assert s["wage_median"] == 33.65
+    assert float(s["hpd_problems"]) == 856_280
+    assert round(float(s["us_mover_pct"]), 1) == 21.6
+    assert round(float(s["ahs_floor_requests"]), 1) == 1.5
+    assert float(s["us_renter_units_5plus"]) == 22_008_638
+    assert float(s["top50_units"]) == 4_955_453
+    assert float(s["wage_median"]) == 33.65
 
 
 def test_headline_numbers_match_readme():
     s = summary()
-    assert round(s["maint_hours"]) == 607
-    assert round(s["maint_first_us"] * 100) == 71
-    assert s["metros_above_break_even"] == 4 and s["metros_total"] == 34
-    assert round(s["break_even_turnover_pct"]) == 29
-    assert round(s["peak_to_low"], 1) == 2.5
-    assert s["list_price"] == 0.45
-    assert round(s["top50_annual"] / 1e6) == 24
+    f = lambda k: float(s[k])
+    assert round(f("maint_dollars") / 1000) == 80
+    assert round(f("leasing_dollars") / 1000) == 70
+    assert round(f("maint_first_dollars_us") * 100) == 54
+    assert round(f("top_two_share_of_swing") * 100) == 65
+    assert s["top_swing_1"] == "Renewal lift from better maintenance"
+    assert s["top_swing_2"] == "Empty days cut by faster leasing"
+    assert (f("metros_leasing"), f("metros_maintenance"), f("metros_close")) == (13, 7, 14)
+    assert round(f("first_release_share_non_emergency") * 100) == 82
+    assert f("list_price") == 0.45
+    assert round(f("market_all_annual") / 1e6) == 119
+    assert round(f("top50_annual") / 1e6) == 24
 
 
 def test_pilot_finds_the_weak_integration():
@@ -52,4 +57,6 @@ def test_pilot_finds_the_weak_integration():
     worst = pd.read_csv(ROOT / "results" / "pilot_by_operator.csv").tail(3)
     assert set(worst.system) == {"System C"}
     assert set(worst.operator) == set(truth[truth.system == "C"].operator)
-    assert 20 < s["pilot_gap_points"] < 27
+    assert float(s["pilot_gap_low"]) > 15
+    assert s["pilot_ab_passes"] in (True, "True")
+    assert s["pilot_passes_overall"] in (False, "False")
