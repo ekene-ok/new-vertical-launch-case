@@ -1,0 +1,49 @@
+month,topic,complaints
+1,Both,18
+1,Other,29
+1,"Rent, lease or notice",161
+1,Repair,9
+2,Both,25
+2,Other,20
+2,"Rent, lease or notice",144
+2,Repair,7
+3,Both,34
+3,Other,22
+3,"Rent, lease or notice",195
+3,Repair,8
+4,Both,30
+4,Other,41
+4,"Rent, lease or notice",193
+4,Repair,11
+5,Both,28
+5,Other,18
+5,"Rent, lease or notice",176
+5,Repair,8
+6,Both,28
+6,Other,34
+6,"Rent, lease or notice",188
+6,Repair,10
+7,Both,30
+7,Other,27
+7,"Rent, lease or notice",216
+7,Repair,15
+8,Both,41
+8,Other,22
+8,"Rent, lease or notice",180
+8,Repair,5
+9,Both,49
+9,Other,19
+9,"Rent, lease or notice",143
+9,Repair,9
+10,Both,45
+10,Other,13
+10,"Rent, lease or notice",176
+10,Repair,16
+11,Both,37
+11,Other,14
+11,"Rent, lease or notice",131
+11,Repair,7
+12,Both,65
+12,Other,9
+12,"Rent, lease or notice",133
+12,Repair,12
