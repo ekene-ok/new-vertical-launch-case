@@ -1,7 +1,8 @@
 """Which renter workflow should an AI agent take on next, what should it cost, and is the pilot working?
 
 1. Workload: staff hours an agent could take off a 1,000-unit portfolio in a year, for four workflows.
-   Real inputs: the urgency mix of 2025 NYC maintenance complaints (HPD) and metro turnover rates (CMHC).
+   Real inputs: the urgency mix of 2025 NYC maintenance complaints (HPD) and renter mover rates for the US and
+   its 34 largest metros (American Community Survey 2024). All data in the project is American.
    Assumed inputs (ASSUME below): volumes per unit, staff minutes per task, and the share an agent can finish.
    Each assumption is a low, likely and high value; 10,000 random draws show how often each workflow comes first.
 2. Price: the value of maintenance hours saved at the BLS May 2025 wage for property managers, a price set at a
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DRAWS, SEED = 10_000, 7
 UNITS = 1_000
-MARKETS = ["Toronto", "Edmonton"]           # lowest and highest turnover of Canada's large metros
+MARKETS = ["United States", "New York", "San Antonio"]   # national, and the lowest and highest large metro
 
 # Assumptions: (low, likely, high)
 ASSUME = {
@@ -70,7 +71,7 @@ def main():
         df.to_csv(RES / f"{name}.csv", index=False)
 
     mix = t["urgency_mix"].set_index("urgency")["share"]
-    turnover = t["turnover"].set_index("metro")["turnover_pct"] / 100
+    turnover = t["turnover"].set_index("short_name")["mover_pct"] / 100
     wage = con.execute("SELECT hourly_median_wage, hourly_mean_wage FROM wages").fetchone()
 
     # 1. Workload, likely case and 10,000 draws per market
@@ -102,7 +103,7 @@ def main():
     pd.DataFrame(curve).to_csv(RES / "break_even_curve.csv", index=False)
 
     # 2. Price for the maintenance agent
-    maint = work[(work.market == MARKETS[0]) & (work.workflow == "Maintenance requests")].iloc[0]
+    maint = work[(work.market == "United States") & (work.workflow == "Maintenance requests")].iloc[0]
     hrs_unit = maint.hours_likely / UNITS
     value_month = (hrs_unit * wage[0] / 12, hrs_unit * wage[1] / 12)      # at median and mean wage
     price = [value_month[0] * s for s in PRICE_SHARE]
@@ -124,6 +125,7 @@ def main():
     mon = t["monthly"].set_index("month")["problems"]
     first = work.set_index(["market", "workflow"])["share_ranked_first"]
     hl = work.set_index(["market", "workflow"])["hours_likely"]
+    mrow = work[(work.market == "United States") & (work.workflow == "Maintenance requests")].iloc[0]
     s = {
         "hpd_problems": int(mon.sum()),
         "heat_share": cat.loc["HEAT/HOT WATER", "share"],
@@ -134,25 +136,27 @@ def main():
         "low_month_problems": int(mon.min()),
         "peak_to_low": mon.max() / mon.min(),
         "peak_vs_average": mon.max() / mon.mean(),
-        "toronto_turnover_pct": turnover["Toronto"] * 100,
-        "edmonton_turnover_pct": turnover["Edmonton"] * 100,
-        "maint_hours_toronto": hl[("Toronto", "Maintenance requests")],
-        "leasing_hours_toronto": hl[("Toronto", "Leasing enquiries")],
-        "leasing_hours_edmonton": hl[("Edmonton", "Leasing enquiries")],
-        "questions_hours_toronto": hl[("Toronto", "Resident questions")],
-        "renewal_hours_toronto": hl[("Toronto", "Renewals")],
+        "us_mover_pct": turnover["United States"] * 100,
+        "nyc_mover_pct": turnover["New York"] * 100,
+        "sa_mover_pct": turnover["San Antonio"] * 100,
+        "maint_hours": hl[("United States", "Maintenance requests")],
+        "leasing_hours_us": hl[("United States", "Leasing enquiries")],
+        "leasing_hours_nyc": hl[("New York", "Leasing enquiries")],
+        "leasing_hours_sa": hl[("San Antonio", "Leasing enquiries")],
+        "questions_hours": hl[("United States", "Resident questions")],
+        "renewal_hours_us": hl[("United States", "Renewals")],
         "break_even_turnover_pct": break_even,
-        "metros_above_break_even": int((turnover * 100 > break_even).sum()),
-        "metros_total": int(len(turnover)),
-        "maint_first_toronto": first[("Toronto", "Maintenance requests")],
-        "maint_first_edmonton": first[("Edmonton", "Maintenance requests")],
-        "maint_low_toronto": work[(work.market == "Toronto") & (work.workflow == "Maintenance requests")].hours_low.iloc[0],
-        "maint_high_toronto": work[(work.market == "Toronto") & (work.workflow == "Maintenance requests")].hours_high.iloc[0],
-        "hours_50k_low": work[(work.market == "Toronto") & (work.workflow == "Maintenance requests")].hours_low.iloc[0] * 50,
-        "hours_50k_likely": hl[("Toronto", "Maintenance requests")] * 50,
-        "hours_50k_high": work[(work.market == "Toronto") & (work.workflow == "Maintenance requests")].hours_high.iloc[0] * 50,
-        "fte_50k_likely": hl[("Toronto", "Maintenance requests")] * 50 / 1_800,
-        "fte_per_10k_units": hl[("Toronto", "Maintenance requests")] * 10 / 1_800,  # 1,800 working hours a year
+        "metros_above_break_even": int((turnover.drop("United States") * 100 > break_even).sum()),
+        "metros_total": int(len(turnover) - 1),
+        "maint_first_us": first[("United States", "Maintenance requests")],
+        "maint_first_nyc": first[("New York", "Maintenance requests")],
+        "maint_first_sa": first[("San Antonio", "Maintenance requests")],
+        "maint_low": mrow.hours_low,
+        "maint_high": mrow.hours_high,
+        "hours_50k_low": mrow.hours_low * 50,
+        "hours_50k_likely": mrow.hours_likely * 50,
+        "hours_50k_high": mrow.hours_high * 50,
+        "fte_50k_likely": mrow.hours_likely * 50 / 1_800,                  # 1,800 working hours a year
         "wage_median": wage[0],
         "wage_mean": wage[1],
         "value_unit_month_median": value_month[0],

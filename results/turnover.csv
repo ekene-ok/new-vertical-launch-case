@@ -1,44 +1,36 @@
-metro,turnover_pct,vacancy_pct,rent_2bed
-Lethbridge,46.3,4.5,1706.0
-Kelowna,29.6,6.4,2118.0
-Edmonton,28.8,3.8,1603.0
-Regina,27.6,2.7,1473.0
-Calgary,24.9,5.0,1914.0
-Nanaimo,23.6,2.2,1910.0
-Winnipeg,22.2,2.8,1571.0
-Red Deer,20.5,3.5,1414.0
-Saskatoon,19.3,3.3,1548.0
-Victoria,18.8,3.3,2120.0
-Kamloops,17.6,1.2,1679.0
-Kingston,17.3,2.4,1764.0
-Belleville - Quinte West,16.9,3.4,1484.0
-Gatineau,16.2,3.8,1460.0
-Kitchener-Cambridge-Waterloo,16.1,4.1,1832.0
-Moncton,15.4,3.9,1453.0
-Ottawa,15.4,3.0,1926.0
-Guelph,15.1,3.1,1802.0
-London,15.1,4.0,1651.0
-Brantford,14.5,3.5,1619.0
-Fredericton,13.1,2.5,1413.0
-Hamilton,13.1,3.6,1656.0
-Québec,13.0,2.4,1277.0
-St. John's,13.0,2.0,1361.0
-Canadas,12.8,3.1,1599.0
-St. Catharines-Niagara,12.8,3.9,1527.0
-Barrie,12.8,4.3,1755.0
-Saguenay,12.6,1.3,985.0
-Windsor,12.2,3.7,1454.0
-Sherbrooke,12.0,2.7,1062.0
-Saint John,11.8,1.9,1290.0
-Vancouver,11.6,3.7,2363.0
-Drummondville,10.9,1.8,1045.0
-Trois-Rivières,10.1,2.7,1016.0
-Chilliwack,10.1,3.0,1526.0
-Abbotsford-Mission,9.7,2.8,1592.0
-Montréal,9.4,2.9,1346.0
-Halifax,9.0,2.7,1826.0
-Toronto,8.7,3.0,2046.0
-Peterborough,8.4,3.1,1518.0
-Greater Sudbury/Grand Sudbury,6.6,1.2,1558.0
-Oshawa,4.8,3.7,1754.0
-Thunder Bay,3.4,4.0,1495.0
+geo_id,area,short_name,renters,mover_pct
+31000US41700,"San Antonio-New Braunfels, TX",San Antonio,863381,32.984395070079145
+31000US12420,"Austin-Round Rock-San Marcos, TX",Austin,919317,30.967881590354573
+31000US41620,"Salt Lake City-Murray, UT",Salt Lake City,352364,29.612559739360435
+31000US19740,"Denver-Aurora-Centennial, CO",Denver,938832,29.217580994256696
+31000US36740,"Orlando-Kissimmee-Sanford, FL",Orlando,1050219,27.49931204824898
+31000US39580,"Raleigh-Cary, NC",Raleigh,472564,27.219170313439022
+31000US38060,"Phoenix-Mesa-Chandler, AZ",Phoenix,1554525,27.074122320322925
+31000US34980,"Nashville-Davidson--Murfreesboro--Franklin, TN",Nashville,646089,27.048750249578625
+31000US42660,"Seattle-Tacoma-Bellevue, WA",Seattle,1452929,26.877638205308042
+31000US12060,"Atlanta-Sandy Springs-Roswell, GA",Atlanta,1847437,26.61887793738027
+31000US19100,"Dallas-Fort Worth-Arlington, TX",Dallas,2802054,26.41444454675035
+31000US26420,"Houston-Pasadena-The Woodlands, TX",Houston,2621493,25.358984365016425
+31000US33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Minneapolis,904238,25.349741992705464
+31000US18140,"Columbus, OH",Columbus,706663,25.3430560252907
+31000US45300,"Tampa-St. Petersburg-Clearwater, FL",Tampa,974842,24.82186856947074
+31000US28140,"Kansas City, MO-KS",Kansas City,611287,24.233788711358162
+31000US47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Washington,1993412,24.162641741897815
+31000US41180,"St. Louis, MO-IL",St. Louis,654455,23.884911873238035
+31000US16740,"Charlotte-Concord-Gastonia, NC-SC",Charlotte,853920,23.76416994566236
+31000US38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,843243,23.76384980367462
+31000US26900,"Indianapolis-Carmel-Greenwood, IN",Indianapolis,603004,23.537323135501588
+31000US12580,"Baltimore-Columbia-Towson, MD",Baltimore,796175,22.515527365214936
+31000US29820,"Las Vegas-Henderson-North Las Vegas, NV",Las Vegas,934972,22.443559807138612
+01000US,United States,United States,102919864,21.646116827359975
+31000US19820,"Detroit-Warren-Dearborn, MI",Detroit,1059413,21.3155775887213
+31000US14460,"Boston-Cambridge-Newton, MA-NH",Boston,1625745,20.405783194781467
+31000US33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Miami,2403480,20.160184399287694
+31000US40900,"Sacramento-Roseville-Folsom, CA",Sacramento,824841,20.054774192844437
+31000US16980,"Chicago-Naperville-Elgin, IL-IN",Chicago,2657090,19.971020928910953
+31000US37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia,1686822,19.776538366229513
+31000US41860,"San Francisco-Oakland-Fremont, CA",San Francisco,1826660,19.206475206113893
+31000US41740,"San Diego-Chula Vista-Carlsbad, CA",San Diego,1355466,19.122279717823975
+31000US40140,"Riverside-San Bernardino-Ontario, CA",Riverside,1502188,15.910858028422536
+31000US31080,"Los Angeles-Long Beach-Anaheim, CA",Los Angeles,6101599,13.264047670127121
+31000US35620,"New York-Newark-Jersey City, NY-NJ",New York,8558198,12.237634604854897

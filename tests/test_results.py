@@ -28,16 +28,18 @@ def test_public_data_totals():
     run("run_analysis.py")
     s = summary()
     assert s["hpd_problems"] == 856_280
-    assert round(s["toronto_turnover_pct"], 1) == 8.7
-    assert round(s["edmonton_turnover_pct"], 1) == 28.8
+    assert round(s["us_mover_pct"], 1) == 21.6
+    assert round(s["nyc_mover_pct"], 1) == 12.2
+    assert round(s["sa_mover_pct"], 1) == 33.0
     assert s["top50_units"] == 4_955_453
     assert s["wage_median"] == 33.65
 
 
 def test_headline_numbers_match_readme():
     s = summary()
-    assert round(s["maint_hours_toronto"]) == 607
-    assert round(s["maint_first_toronto"] * 100) == 95
+    assert round(s["maint_hours"]) == 607
+    assert round(s["maint_first_us"] * 100) == 71
+    assert s["metros_above_break_even"] == 4 and s["metros_total"] == 34
     assert round(s["break_even_turnover_pct"]) == 29
     assert round(s["peak_to_low"], 1) == 2.5
     assert s["list_price"] == 0.45
