@@ -6,6 +6,8 @@ rates so the analysis can be checked:
   - Operators on property system C finish far fewer requests without staff (a weak integration)
   - Every operator ramps up over the first few weeks
   - Small operators sit a little below larger ones
+  - Every operator differs a little for reasons the pilot can't see (staff habits, building age): a random
+    operator effect with a standard deviation of 4 points. This is what makes a pilot with few operators uncertain
 Weekly request volume follows the real 2025 NYC monthly pattern from data/processed/hpd_problems.csv.
 """
 from pathlib import Path
@@ -20,6 +22,7 @@ START = pd.Timestamp("2025-09-01")          # pilot runs September to November, 
 REQUESTS_PER_UNIT_YEAR = 3.0               # same central assumption as the workload model
 SYSTEM_BASE = {"A": 0.70, "B": 0.66, "C": 0.45}   # planted settled share finished without staff
 SMALL_PENALTY = 0.03
+OPERATOR_SD = 0.04                         # between-operator spread in the settled rate
 RAMP = 0.35                                # share of the settled rate missing in week 1, fading over ~3 weeks
 
 OPERATORS = [
@@ -50,7 +53,7 @@ def main():
     rows, truth = [], []
     for name, units, system in OPERATORS:
         tier = size_tier(units)
-        settled = SYSTEM_BASE[system] - (SMALL_PENALTY if units < 5000 else 0)
+        settled = SYSTEM_BASE[system] - (SMALL_PENALTY if units < 5000 else 0) + rng.normal(0, OPERATOR_SD)
         truth.append({"operator": name, "system": system, "settled_rate": settled})
         for w in range(1, WEEKS + 1):
             week_start = START + pd.Timedelta(weeks=w - 1)
