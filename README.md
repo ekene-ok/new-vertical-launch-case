@@ -1,6 +1,6 @@
 # Which renter task should an AI agent take on next, and what should it cost?
 
-**Problem** In most US cities, maintenance requests are the biggest job an agent could take on, about 600 staff hours a year per 1,000 apartments. A fair price is about 45 cents per apartment a month.
+**Problem:** In most US cities, maintenance requests are the biggest job an agent could take on, about 600 staff hours a year per 1,000 apartments. A fair price is about 45 cents per apartment a month.
 
 This project plays a new-product team at a company that builds AI agents for apartment owners. It picks the agent's next task, sets a price and reads a first pilot. It uses only US public data: 856,280 New York City repair complaints, how often renters move in US cities, the largest apartment managers and pay for property managers. Task times are stated guesses. The pilot is made up.
 
