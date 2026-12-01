@@ -1,0 +1,2 @@
+source,reference_period,area,occupation_code,occupation,employment,hourly_mean_wage,annual_mean_wage,hourly_median_wage,annual_median_wage,retrieved,url
+BLS Occupational Employment and Wage Statistics,May 2025,National (cross-industry),11-9141,"Property, Real Estate, and Community Association Managers",311180,40.25,83710,33.65,69990,2026-12-01,https://data.bls.gov/oes/#/area/0000000/2025
