@@ -16,36 +16,38 @@ def main():
     OUT.mkdir(exist_ok=True)
     s = pd.read_csv(RES / "summary.csv").set_index("metric")["value"]
 
-    # 1. Staff hours an agent could save, by workflow, in a low-turnover city
+    # 1. Staff hours an agent could save, by workflow, at the US renter mover rate
     w = pd.read_csv(RES / "workload.csv")
-    w = w[w.market == "Toronto"].sort_values("hours_likely", ascending=False)
+    w = w[w.market == "United States"].sort_values("hours_likely", ascending=False)
     fig, ax = bs.chart(height=3.9, label_in=1.9)
-    bs.titles(fig, f"Maintenance requests are the biggest block of work an agent could take on",
-              "Staff hours saved a year for every 1,000 apartments, likely case, at Toronto's 8.7% turnover")
+    bs.titles(fig, "Maintenance requests are the biggest block of work an agent could take on",
+              f"Staff hours saved a year for every 1,000 apartments, likely case, at the US mover rate of "
+              f"{s['us_mover_pct']:.1f}%")
     bs.hbar(ax, list(w.workflow), list(w.hours_likely), {0}, lambda x: f"{x:,.0f} hours", C, room=0.75)
     bs.note_after(ax, f"{w.hours_likely.iloc[0]:,.0f} hours",
-                  f"first in {s['maint_first_toronto']:.0%} of 10,000 checks")
-    bs.credit(fig, "NYC HPD complaints 2025, CMHC Rental Market Survey 2025, stated assumptions")
+                  f"first in {s['maint_first_us']:.0%} of 10,000 checks")
+    bs.credit(fig, "NYC HPD complaints 2025, American Community Survey 2024, stated assumptions")
     bs.save(fig, OUT / "01_hours_by_workflow.png")
 
-    # 2. Turnover by city against the break-even point
-    t = pd.read_csv(RES / "turnover.csv").set_index("metro")
-    cities = ["Edmonton", "Calgary", "Winnipeg", "Saskatoon", "Ottawa", "Kitchener-Cambridge-Waterloo",
-              "Hamilton", "Québec", "Vancouver", "Montréal", "Toronto"]
-    names = ["Edmonton", "Calgary", "Winnipeg", "Saskatoon", "Ottawa", "Kitchener-Waterloo",
-             "Hamilton", "Québec City", "Vancouver", "Montréal", "Toronto"]
-    order = sorted(zip(cities, names), key=lambda cn: -t.loc[cn[0], "turnover_pct"])
-    cities, names = [c for c, _ in order], [n for _, n in order]
-    vals = [t.loc[c, "turnover_pct"] for c in cities]
+    # 2. Renter mover rate by metro against the break-even point
+    t = pd.read_csv(RES / "turnover.csv").set_index("short_name")
+    metros = ["San Antonio", "Austin", "Salt Lake City", "Denver", "Orlando", "Phoenix", "Atlanta", "Dallas",
+              "Houston", "Seattle", "Washington", "United States", "Boston", "Chicago", "Los Angeles", "New York"]
+    metros = sorted(metros, key=lambda m: -t.loc[m, "mover_pct"])
+    vals = [t.loc[m, "mover_pct"] for m in metros]
     be = s["break_even_turnover_pct"]
-    fig, ax = bs.chart(height=5.0, label_in=1.8)
-    bs.titles(fig, "Leasing only catches up with maintenance where about 29% of units turn over",
-              "Share of rental apartments that changed tenants in the year to October 2025, Canada's large cities")
-    bs.hbar(ax, names, vals, {0}, lambda x: f"{x:.1f}%", C, xmax=36)
+    labels = ["US average" if m == "United States" else m for m in metros]
+    fig, ax = bs.chart(height=6.2, label_in=1.6)
+    bs.titles(fig, f"Only {int(s['metros_above_break_even'])} of the {int(s['metros_total'])} largest US metros "
+                   "move enough renters for leasing to win",
+              "Share of people in rented homes who moved in the past year, 2024")
+    bs.hbar(ax, labels, vals, {i for i, v in enumerate(vals) if v > be}, lambda x: f"{x:.1f}%", C, xmax=38)
     n = len(vals)
-    ax.axvline(be, ymax=(n - 0.85) / (n + 0.2), color=bs.INK, linewidth=1, linestyle=(0, (3, 3)))
+    # draw the line only where it clears the value labels: up to the first row whose label would cross it
+    clear = next(i for i, v in enumerate(vals[::-1]) if v + 4.5 > be)
+    ax.axvline(be, ymax=(clear - 0.5 + 0.6) / (n + 0.2), color=bs.INK, linewidth=1, linestyle=(0, (3, 3)))
     ax.text(be + 0.5, 0, f"break-even\n{be:.0f}% a year", fontsize=bs.NOTE, color=bs.INK, va="center")
-    bs.credit(fig, "CMHC Rental Market Survey 2025; break-even from the likely-case assumptions")
+    bs.credit(fig, "American Community Survey 2024 1-year, table B07013; break-even from the likely-case assumptions")
     bs.save(fig, OUT / "02_turnover_break_even.png")
 
     # 3. Maintenance demand by month
