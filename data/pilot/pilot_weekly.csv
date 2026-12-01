@@ -1,0 +1,131 @@
+operator,units,size_tier,system,week,week_start,requests,finished_without_staff
+Northgate Residential,41000,"Large (20,000+ units)",System A,1,2025-09-01,1564,745
+Northgate Residential,41000,"Large (20,000+ units)",System A,2,2025-09-08,1569,824
+Northgate Residential,41000,"Large (20,000+ units)",System A,3,2025-09-15,1706,980
+Northgate Residential,41000,"Large (20,000+ units)",System A,4,2025-09-22,1636,1022
+Northgate Residential,41000,"Large (20,000+ units)",System A,5,2025-09-29,1637,985
+Northgate Residential,41000,"Large (20,000+ units)",System A,6,2025-10-06,2705,1773
+Northgate Residential,41000,"Large (20,000+ units)",System A,7,2025-10-13,2655,1756
+Northgate Residential,41000,"Large (20,000+ units)",System A,8,2025-10-20,2693,1860
+Northgate Residential,41000,"Large (20,000+ units)",System A,9,2025-10-27,2687,1799
+Northgate Residential,41000,"Large (20,000+ units)",System A,10,2025-11-03,3152,2176
+Northgate Residential,41000,"Large (20,000+ units)",System A,11,2025-11-10,3042,2079
+Northgate Residential,41000,"Large (20,000+ units)",System A,12,2025-11-17,3061,2122
+Northgate Residential,41000,"Large (20,000+ units)",System A,13,2025-11-24,3131,2172
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,1,2025-09-01,993,401
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,2,2025-09-08,1042,492
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,3,2025-09-15,980,511
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,4,2025-09-22,1076,615
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,5,2025-09-29,1025,618
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,6,2025-10-06,1707,1078
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,7,2025-10-13,1829,1137
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,8,2025-10-20,1775,1145
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,9,2025-10-27,1711,1092
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,10,2025-11-03,1930,1263
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,11,2025-11-10,2022,1345
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,12,2025-11-17,1964,1286
+Cedar & Pine Living,26500,"Large (20,000+ units)",System B,13,2025-11-24,1893,1211
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,1,2025-09-01,583,186
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,2,2025-09-08,520,180
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,3,2025-09-15,571,220
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,4,2025-09-22,570,244
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,5,2025-09-29,544,245
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,6,2025-10-06,992,409
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,7,2025-10-13,994,412
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,8,2025-10-20,1002,430
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,9,2025-10-27,974,437
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,10,2025-11-03,1080,470
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,11,2025-11-10,1086,484
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,12,2025-11-17,1124,480
+Harbourline Homes,14800,"Mid (5,000 to 19,999)",System C,13,2025-11-24,1055,497
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,1,2025-09-01,456,203
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,2,2025-09-08,471,237
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,3,2025-09-15,510,298
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,4,2025-09-22,500,287
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,5,2025-09-29,484,310
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,6,2025-10-06,762,486
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,7,2025-10-13,812,547
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,8,2025-10-20,767,516
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,9,2025-10-27,803,551
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,10,2025-11-03,880,615
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,11,2025-11-10,1018,711
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,12,2025-11-17,885,600
+Brightwater Communities,12200,"Mid (5,000 to 19,999)",System A,13,2025-11-24,890,624
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,1,2025-09-01,373,158
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,2,2025-09-08,379,184
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,3,2025-09-15,372,183
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,4,2025-09-22,332,196
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,5,2025-09-29,414,251
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,6,2025-10-06,602,383
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,7,2025-10-13,628,368
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,8,2025-10-20,644,411
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,9,2025-10-27,648,423
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,10,2025-11-03,689,464
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,11,2025-11-10,717,476
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,12,2025-11-17,710,473
+Juniper Lane Properties,9600,"Mid (5,000 to 19,999)",System B,13,2025-11-24,724,502
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,1,2025-09-01,318,98
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,2,2025-09-08,305,105
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,3,2025-09-15,316,110
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,4,2025-09-22,321,125
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,5,2025-09-29,324,132
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,6,2025-10-06,524,220
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,7,2025-10-13,524,245
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,8,2025-10-20,525,240
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,9,2025-10-27,536,233
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,10,2025-11-03,602,240
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,11,2025-11-10,648,284
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,12,2025-11-17,600,272
+Stonebridge Apartments,8100,"Mid (5,000 to 19,999)",System C,13,2025-11-24,626,259
+Willowmere Rentals,3900,"Small (under 5,000)",System A,1,2025-09-01,144,61
+Willowmere Rentals,3900,"Small (under 5,000)",System A,2,2025-09-08,145,68
+Willowmere Rentals,3900,"Small (under 5,000)",System A,3,2025-09-15,166,91
+Willowmere Rentals,3900,"Small (under 5,000)",System A,4,2025-09-22,147,88
+Willowmere Rentals,3900,"Small (under 5,000)",System A,5,2025-09-29,174,108
+Willowmere Rentals,3900,"Small (under 5,000)",System A,6,2025-10-06,279,176
+Willowmere Rentals,3900,"Small (under 5,000)",System A,7,2025-10-13,271,171
+Willowmere Rentals,3900,"Small (under 5,000)",System A,8,2025-10-20,269,165
+Willowmere Rentals,3900,"Small (under 5,000)",System A,9,2025-10-27,280,178
+Willowmere Rentals,3900,"Small (under 5,000)",System A,10,2025-11-03,295,183
+Willowmere Rentals,3900,"Small (under 5,000)",System A,11,2025-11-10,285,190
+Willowmere Rentals,3900,"Small (under 5,000)",System A,12,2025-11-17,265,174
+Willowmere Rentals,3900,"Small (under 5,000)",System A,13,2025-11-24,315,219
+Oak Hollow Living,2700,"Small (under 5,000)",System B,1,2025-09-01,108,43
+Oak Hollow Living,2700,"Small (under 5,000)",System B,2,2025-09-08,101,50
+Oak Hollow Living,2700,"Small (under 5,000)",System B,3,2025-09-15,103,61
+Oak Hollow Living,2700,"Small (under 5,000)",System B,4,2025-09-22,99,64
+Oak Hollow Living,2700,"Small (under 5,000)",System B,5,2025-09-29,128,74
+Oak Hollow Living,2700,"Small (under 5,000)",System B,6,2025-10-06,177,107
+Oak Hollow Living,2700,"Small (under 5,000)",System B,7,2025-10-13,215,128
+Oak Hollow Living,2700,"Small (under 5,000)",System B,8,2025-10-20,172,102
+Oak Hollow Living,2700,"Small (under 5,000)",System B,9,2025-10-27,203,130
+Oak Hollow Living,2700,"Small (under 5,000)",System B,10,2025-11-03,213,129
+Oak Hollow Living,2700,"Small (under 5,000)",System B,11,2025-11-10,180,110
+Oak Hollow Living,2700,"Small (under 5,000)",System B,12,2025-11-17,195,118
+Oak Hollow Living,2700,"Small (under 5,000)",System B,13,2025-11-24,217,137
+Riverside Row,2100,"Small (under 5,000)",System C,1,2025-09-01,94,28
+Riverside Row,2100,"Small (under 5,000)",System C,2,2025-09-08,105,45
+Riverside Row,2100,"Small (under 5,000)",System C,3,2025-09-15,83,32
+Riverside Row,2100,"Small (under 5,000)",System C,4,2025-09-22,76,21
+Riverside Row,2100,"Small (under 5,000)",System C,5,2025-09-29,97,36
+Riverside Row,2100,"Small (under 5,000)",System C,6,2025-10-06,136,48
+Riverside Row,2100,"Small (under 5,000)",System C,7,2025-10-13,159,71
+Riverside Row,2100,"Small (under 5,000)",System C,8,2025-10-20,156,49
+Riverside Row,2100,"Small (under 5,000)",System C,9,2025-10-27,142,54
+Riverside Row,2100,"Small (under 5,000)",System C,10,2025-11-03,150,67
+Riverside Row,2100,"Small (under 5,000)",System C,11,2025-11-10,156,62
+Riverside Row,2100,"Small (under 5,000)",System C,12,2025-11-17,149,60
+Riverside Row,2100,"Small (under 5,000)",System C,13,2025-11-24,143,69
+Maple Court Homes,1600,"Small (under 5,000)",System A,1,2025-09-01,74,30
+Maple Court Homes,1600,"Small (under 5,000)",System A,2,2025-09-08,61,34
+Maple Court Homes,1600,"Small (under 5,000)",System A,3,2025-09-15,65,29
+Maple Court Homes,1600,"Small (under 5,000)",System A,4,2025-09-22,66,38
+Maple Court Homes,1600,"Small (under 5,000)",System A,5,2025-09-29,49,27
+Maple Court Homes,1600,"Small (under 5,000)",System A,6,2025-10-06,95,65
+Maple Court Homes,1600,"Small (under 5,000)",System A,7,2025-10-13,107,69
+Maple Court Homes,1600,"Small (under 5,000)",System A,8,2025-10-20,99,61
+Maple Court Homes,1600,"Small (under 5,000)",System A,9,2025-10-27,104,68
+Maple Court Homes,1600,"Small (under 5,000)",System A,10,2025-11-03,110,73
+Maple Court Homes,1600,"Small (under 5,000)",System A,11,2025-11-10,110,71
+Maple Court Homes,1600,"Small (under 5,000)",System A,12,2025-11-17,112,71
+Maple Court Homes,1600,"Small (under 5,000)",System A,13,2025-11-24,89,60
