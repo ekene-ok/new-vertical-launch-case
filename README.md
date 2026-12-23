@@ -1,18 +1,16 @@
 # Which renter task should an AI agent take on next, and what should it cost?
 
-**Problem:** An AI agent company has to choose which renter task its agent takes on next, set a price, and know what its first pilot must prove.
+**In one line:** it depends on the city. Lead with leasing where renters move a lot and maintenance where they don't, and use the pilot to measure the two numbers that decide it.
 
-**Answer:** There is no single answer for the US. Lead with leasing in fast-moving cities and maintenance in slow ones, and use the pilot to measure the two numbers that decide it.
-
-This project plays a new-product team at a company that builds AI agents for apartment owners. It picks the agent's next task, sets a price and designs the pilot, using US public data and stated guesses. The pilot is made up.
+This one is about a company that builds AI agents for apartment owners. It has to choose which renter task its agent takes on next, set a price, and know what the first pilot needs to prove. I worked through all three, using US public data and guesses that I've written down. The pilot is made up.
 
 ## What I found
 
-- **Staff time alone gives the wrong answer.** Most of the value is a knock-on effect: faster leasing fills empty units, and good repairs keep renters. Counted that way, maintenance is worth about \$80K a year per 1,000 apartments and leasing about \$70K.
-- **Two unmeasured numbers decide it:** empty days saved and extra renters who stay. They drive 65% of the swing.
-- **The answer depends on the city.** Leasing leads in 13 fast-moving metros like San Antonio. Maintenance leads in the 7 slowest, like New York.
-- **Start maintenance narrow.** Six repair types hold 82% of the requests an agent can finish alone. Emergencies stay with people.
-- **Value shows up at different times.** Leasing pays off in weeks. Maintenance pays off a year later, at renewal. So price on staff time saved, which owners can check in month one.
+- **If you only count staff time, you get the wrong answer.** Most of the value is a knock-on effect. Faster leasing fills empty units, and good repairs keep renters. Counted that way, maintenance is worth about \$80K a year per 1,000 apartments and leasing about \$70K
+- **Two numbers nobody has measured decide it:** empty days saved, and extra renters who stay. They're behind 65% of the swing
+- **It depends on the city.** Leasing leads in 13 fast-moving metros like San Antonio. Maintenance leads in the 7 slowest, like New York
+- **Start small with maintenance.** Six repair types cover 82% of the requests an agent can finish alone. Emergencies stay with people
+- **The value shows up at different times.** Leasing pays off in weeks, and maintenance pays off a year later, at renewal. So I'd price on staff time saved, because owners can check that in month one
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="charts/01_value_by_task_dark.png"><img alt="Yearly value per 1,000 apartments by task" src="charts/01_value_by_task.png"></picture>
 
@@ -24,14 +22,14 @@ This project plays a new-product team at a company that builds AI agents for apa
 
 ## What I'd do
 
-1. Launch by city: leasing first where renters move often, maintenance first where they don't.
-2. Ship maintenance with six repair types at about 45 cents per apartment a month.
-3. Sell first to mid-sized owners on software the agent connects to well.
-4. Use the pilot to measure empty days saved and renewals, not just requests handled.
+1. Launch by city: leasing first where renters move often, maintenance first where they don't
+2. Start maintenance with six repair types, at about 45 cents per apartment a month
+3. Sell first to mid-sized owners who use software the agent connects to well
+4. Use the pilot to measure empty days saved and renewals, along with requests handled
 
 ## Why it matters
 
-The maintenance agent alone is about a \$119 million a year market. In the clearest cities, picking the wrong lead product gives up \$29K to \$49K a year per 1,000 apartments.
+The maintenance agent alone is about a \$119 million a year market. In the clearest cities, leading with the wrong product gives up \$29K to \$49K a year per 1,000 apartments.
 
 ## Words used here
 
